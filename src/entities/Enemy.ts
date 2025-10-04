@@ -27,103 +27,143 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   public createEnemyGraphics(): void {
     const graphics = this.scene.add.graphics();
     
-    // Create different modern ship shapes for different enemy types
     switch (this.enemyType) {
       case 'grunt':
-        // Basic enemy ship - angular design
-        graphics.fillStyle(0x00ff00); // Green
-        graphics.beginPath();
-        graphics.moveTo(0, -15); // Top
-        graphics.lineTo(-12, -5); // Left wing
-        graphics.lineTo(-15, 5); // Left bottom
-        graphics.lineTo(-8, 15); // Left body
-        graphics.lineTo(8, 15); // Right body
-        graphics.lineTo(15, 5); // Right bottom
-        graphics.lineTo(12, -5); // Right wing
-        graphics.closePath();
-        graphics.fill();
-        
-        // Cockpit
-        graphics.fillStyle(0xffffff);
-        graphics.fillRect(-3, -8, 6, 4);
-        
-        // Engine glow
-        graphics.fillStyle(0x00cc00);
-        graphics.fillRect(-4, 10, 3, 3);
-        graphics.fillRect(1, 10, 3, 3);
-        break;
-        
-      case 'fighter':
-        // Advanced fighter - sleek design
-        graphics.fillStyle(0xff0000); // Red
+        // Basic enemy - more menacing design
+        graphics.fillStyle(0x00aa00); // Darker green
         graphics.beginPath();
         graphics.moveTo(0, -18); // Top point
-        graphics.lineTo(-10, -8); // Left wing
-        graphics.lineTo(-16, 2); // Left wing tip
+        graphics.lineTo(-14, -8); // Left wing
+        graphics.lineTo(-18, 2); // Left wing tip
         graphics.lineTo(-12, 12); // Left body
         graphics.lineTo(-6, 16); // Left engine
         graphics.lineTo(6, 16); // Right engine
         graphics.lineTo(12, 12); // Right body
-        graphics.lineTo(16, 2); // Right wing tip
-        graphics.lineTo(10, -8); // Right wing
+        graphics.lineTo(18, 2); // Right wing tip
+        graphics.lineTo(14, -8); // Right wing
         graphics.closePath();
         graphics.fill();
         
-        // Cockpit
+        // Cockpit - more detailed
         graphics.fillStyle(0xffffff);
-        graphics.fillRect(-4, -10, 8, 5);
+        graphics.fillRect(-4, -10, 8, 6);
+        graphics.fillStyle(0x00ff00);
+        graphics.fillRect(-2, -8, 4, 2);
+        
+        // Engine glow - more prominent
+        graphics.fillStyle(0x00ff00);
+        graphics.fillRect(-6, 12, 4, 4);
+        graphics.fillRect(2, 12, 4, 4);
+        graphics.fillStyle(0xffffff);
+        graphics.fillRect(-4, 14, 2, 1);
+        graphics.fillRect(4, 14, 2, 1);
         
         // Wing details
-        graphics.fillStyle(0xcc0000);
-        graphics.fillRect(-8, -6, 4, 2);
-        graphics.fillRect(4, -6, 4, 2);
+        graphics.fillStyle(0x008800);
+        graphics.fillRect(-10, -6, 6, 2);
+        graphics.fillRect(4, -6, 6, 2);
+        break;
         
-        // Engine glow
+      case 'fighter':
+        // Advanced fighter - more aggressive
+        graphics.fillStyle(0xcc0000); // Darker red
+        graphics.beginPath();
+        graphics.moveTo(0, -20); // Top point
+        graphics.lineTo(-12, -10); // Left wing
+        graphics.lineTo(-18, 0); // Left wing tip
+        graphics.lineTo(-14, 10); // Left body
+        graphics.lineTo(-8, 16); // Left engine
+        graphics.lineTo(8, 16); // Right engine
+        graphics.lineTo(14, 10); // Right body
+        graphics.lineTo(18, 0); // Right wing tip
+        graphics.lineTo(12, -10); // Right wing
+        graphics.closePath();
+        graphics.fill();
+        
+        // Cockpit - more sophisticated
+        graphics.fillStyle(0xffffff);
+        graphics.fillRect(-5, -12, 10, 7);
+        graphics.fillStyle(0xff0000);
+        graphics.fillRect(-3, -10, 6, 3);
+        
+        // Wing details - more complex
+        graphics.fillStyle(0x990000);
+        graphics.fillRect(-10, -8, 8, 3);
+        graphics.fillRect(2, -8, 8, 3);
         graphics.fillStyle(0xff6600);
-        graphics.fillRect(-5, 12, 3, 3);
-        graphics.fillRect(2, 12, 3, 3);
+        graphics.fillRect(-8, -6, 4, 1);
+        graphics.fillRect(4, -6, 4, 1);
+        
+        // Engine glow - more intense
+        graphics.fillStyle(0xff4400);
+        graphics.fillRect(-7, 12, 5, 5);
+        graphics.fillRect(2, 12, 5, 5);
+        graphics.fillStyle(0xffffff);
+        graphics.fillRect(-5, 14, 1, 1);
+        graphics.fillRect(4, 14, 1, 1);
+        
+        // Wing tips
+        graphics.fillStyle(0xff0000);
+        graphics.fillRect(-16, -2, 4, 2);
+        graphics.fillRect(12, -2, 4, 2);
         break;
         
       case 'elite':
-        // Elite ship - complex design
-        graphics.fillStyle(0x8000ff); // Purple
+        // Elite ship - most sophisticated design
+        graphics.fillStyle(0x6600cc); // Darker purple
         graphics.beginPath();
-        graphics.moveTo(0, -20); // Top
-        graphics.lineTo(-8, -12); // Left wing top
-        graphics.lineTo(-16, -4); // Left wing middle
-        graphics.lineTo(-20, 4); // Left wing bottom
-        graphics.lineTo(-14, 12); // Left body
-        graphics.lineTo(-8, 16); // Left engine
-        graphics.lineTo(8, 16); // Right engine
-        graphics.lineTo(14, 12); // Right body
-        graphics.lineTo(20, 4); // Right wing bottom
-        graphics.lineTo(16, -4); // Right wing middle
-        graphics.lineTo(8, -12); // Right wing top
+        graphics.moveTo(0, -22); // Top point
+        graphics.lineTo(-10, -14); // Left wing top
+        graphics.lineTo(-18, -6); // Left wing middle
+        graphics.lineTo(-22, 2); // Left wing bottom
+        graphics.lineTo(-16, 10); // Left body
+        graphics.lineTo(-10, 16); // Left engine
+        graphics.lineTo(10, 16); // Right engine
+        graphics.lineTo(16, 10); // Right body
+        graphics.lineTo(22, 2); // Right wing bottom
+        graphics.lineTo(18, -6); // Right wing middle
+        graphics.lineTo(10, -14); // Right wing top
         graphics.closePath();
         graphics.fill();
         
-        // Cockpit
+        // Cockpit - most detailed
         graphics.fillStyle(0xffffff);
-        graphics.fillRect(-5, -12, 10, 6);
+        graphics.fillRect(-6, -14, 12, 8);
+        graphics.fillStyle(0x8000ff);
+        graphics.fillRect(-4, -12, 8, 4);
+        graphics.fillStyle(0xffffff);
+        graphics.fillRect(-2, -10, 4, 2);
         
-        // Wing details
-        graphics.fillStyle(0x6000cc);
-        graphics.fillRect(-12, -8, 6, 2);
-        graphics.fillRect(6, -8, 6, 2);
-        
-        // Engine glow
-        graphics.fillStyle(0xff00ff);
-        graphics.fillRect(-6, 12, 4, 4);
-        graphics.fillRect(2, 12, 4, 4);
-        
-        // Wing tips
+        // Wing details - most complex
+        graphics.fillStyle(0x440099);
+        graphics.fillRect(-14, -10, 8, 3);
+        graphics.fillRect(6, -10, 8, 3);
         graphics.fillStyle(0xcc00ff);
-        graphics.fillRect(-18, 2, 4, 2);
-        graphics.fillRect(14, 2, 4, 2);
+        graphics.fillRect(-12, -8, 4, 1);
+        graphics.fillRect(8, -8, 4, 1);
+        
+        // Engine glow - most intense
+        graphics.fillStyle(0xff00ff);
+        graphics.fillRect(-8, 12, 6, 6);
+        graphics.fillRect(2, 12, 6, 6);
+        graphics.fillStyle(0xffffff);
+        graphics.fillRect(-6, 14, 2, 2);
+        graphics.fillRect(4, 14, 2, 2);
+        
+        // Wing tips - most prominent
+        graphics.fillStyle(0xcc00ff);
+        graphics.fillRect(-20, 0, 6, 3);
+        graphics.fillRect(14, 0, 6, 3);
+        graphics.fillStyle(0xffffff);
+        graphics.fillRect(-18, 1, 2, 1);
+        graphics.fillRect(16, 1, 2, 1);
+        
+        // Central detail
+        graphics.fillStyle(0xffffff);
+        graphics.fillRect(-2, -20, 4, 4);
         break;
     }
     
-    // Convert graphics to texture
     const textureKey = `enemy_${this.enemyType}`;
     graphics.generateTexture(textureKey, 40, 40);
     graphics.destroy();

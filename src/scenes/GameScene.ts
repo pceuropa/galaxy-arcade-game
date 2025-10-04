@@ -19,8 +19,8 @@ export class GameScene extends Phaser.Scene {
   private progressText!: Phaser.GameObjects.Text;
   private difficultyText!: Phaser.GameObjects.Text;
   private enemySpawnTimer: number = 0;
-  private enemySpawnDelay: number = 5000;
-  private baseSpawnDelay: number = 5000;
+  private enemySpawnDelay: number = 1000;
+  private baseSpawnDelay: number = 1000;
   private enemyCount: number = 0;
   private maxEnemies: number = 1;
   private totalEnemiesKilled: number = 0;

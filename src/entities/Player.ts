@@ -21,37 +21,49 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   private createPlayerGraphics(): void {
-    // Create a modern spaceship shape
     const graphics = this.scene.add.graphics();
     
-    // Main body (more detailed)
-    graphics.fillStyle(0x00aaff); // Blue
+    // Main body - sleek fighter design
+    graphics.fillStyle(0x0066cc); // Deep blue
     graphics.beginPath();
-    graphics.moveTo(0, -18); // Top point
-    graphics.lineTo(-12, -8); // Left wing top
-    graphics.lineTo(-18, 8); // Left wing bottom
-    graphics.lineTo(-8, 16); // Left body
-    graphics.lineTo(8, 16); // Right body
-    graphics.lineTo(18, 8); // Right wing bottom
-    graphics.lineTo(12, -8); // Right wing top
+    graphics.moveTo(0, -20); // Top point
+    graphics.lineTo(-14, -10); // Left wing top
+    graphics.lineTo(-20, 0); // Left wing middle
+    graphics.lineTo(-16, 10); // Left wing bottom
+    graphics.lineTo(-8, 18); // Left body
+    graphics.lineTo(8, 18); // Right body
+    graphics.lineTo(16, 10); // Right wing bottom
+    graphics.lineTo(20, 0); // Right wing middle
+    graphics.lineTo(14, -10); // Right wing top
     graphics.closePath();
     graphics.fill();
     
-    // Add details
-    graphics.fillStyle(0xffffff); // White cockpit
-    graphics.fillRect(-4, -12, 8, 6);
+    // Cockpit - larger and more detailed
+    graphics.fillStyle(0xffffff); // White
+    graphics.fillRect(-6, -14, 12, 8);
+    graphics.fillStyle(0x00aaff); // Light blue
+    graphics.fillRect(-4, -12, 8, 4);
     
-    // Engine glow
+    // Engine glow - more prominent
     graphics.fillStyle(0x00ffff); // Cyan
-    graphics.fillRect(-6, 12, 4, 4);
-    graphics.fillRect(2, 12, 4, 4);
+    graphics.fillRect(-8, 14, 6, 6);
+    graphics.fillRect(2, 14, 6, 6);
+    graphics.fillStyle(0xffffff); // White core
+    graphics.fillRect(-6, 16, 2, 2);
+    graphics.fillRect(4, 16, 2, 2);
     
-    // Wing details
-    graphics.fillStyle(0x0088cc); // Darker blue
-    graphics.fillRect(-10, -6, 6, 2);
-    graphics.fillRect(4, -6, 6, 2);
+    // Wing details - more sophisticated
+    graphics.fillStyle(0x004499); // Darker blue
+    graphics.fillRect(-12, -8, 8, 3);
+    graphics.fillRect(4, -8, 8, 3);
+    graphics.fillStyle(0x00aaff); // Light blue accents
+    graphics.fillRect(-10, -6, 4, 1);
+    graphics.fillRect(6, -6, 4, 1);
     
-    // Convert graphics to texture
+    // Nose detail
+    graphics.fillStyle(0xffffff); // White
+    graphics.fillRect(-2, -18, 4, 4);
+    
     graphics.generateTexture('player', 40, 40);
     graphics.destroy();
     
